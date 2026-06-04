@@ -1,0 +1,636 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Ubuntu', sans-serif;
+    text-decoration: none;
+}
+
+/* Defino los colores principales para reutilizarlos en todo el sitio */
+:root {
+    --color-primario: #e23039;
+    --color-secundario: #ffffff;
+    --color-terciario: #000000;
+    --color-gris: #555555;
+}
+
+main {
+    background-color: var(--color-primario);
+    /* Uso el color principal como fondo general del contenido */
+}
+
+/* Defino el estilo general del h1 para los títulos principales */
+h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--color-secundario);
+}
+
+/* Defino un estilo base para los h2 que después reutilizo en distintas secciones */
+h2 {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--color-primario);
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 1em;
+    text-align: center;
+}
+
+/* HEADER */
+nav {
+    display: none;
+    /* En mobile oculto el menú de navegación y dejo visible el ícono hamburguesa */
+}
+
+/* Armo el header con Flexbox para separar el logo del menú */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2em;
+    background-color: var(--color-secundario);
+    box-shadow: 0 1em 2em rgba(0, 0, 0, 0.1);
+}
+
+header img {
+    width: 5em;
+    height: 5em;
+}
+
+
+/* INICIO */
+/* Uso una imagen de fondo y Flexbox para ubicar el título sobre la imagen */
+#inicio {
+    background-image: url("IMAGENES/INICIO.jpeg");
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 2em;
+}
+
+#inicio h2 {
+    width: 70%;
+    margin: 0 auto;
+    padding: 1em;
+}
+
+#inicio p {
+    display: none;
+    /* En mobile oculto el párrafo */
+}
+
+/* SECCIONFORMULARIO */
+
+#formulario {
+    padding: 2em 1em;
+}
+
+/* Diseño el formulario como una tarjeta blanca y lo organizo en columna para mobile */
+form {
+    background-color: #fff;
+    border-radius: 1.5em;
+    padding: 1.5em 1.25em;
+    width: 100%;
+    max-width: 20em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    text-align: center;
+    margin: 0 auto;
+}
+
+form p {
+    font-size: 1em;
+    color: var(--color-gris);
+    line-height: 1.5;
+}
+
+form input,
+form select {
+    width: 100%;
+    border: 2px solid var(--color-primario);
+    border-radius: 0.5em;
+    padding: 0.85em 1em;
+    font-size: 1em;
+    outline: none;
+    background-color: var(--color-secundario);
+    color: var(--color-gris);
+}
+
+form button {
+    background-color: var(--color-primario);
+    color: var(--color-secundario);
+    border: none;
+    border-radius: 9em;
+    padding: 1em;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: var(--color-gris);
+}
+
+/* SECCCION GRILLA */
+/* Creo la grilla en mobile con una sola columna*/
+#grilla {
+    display: grid;
+    gap: 0;
+}
+
+/* Uso position relative para poder ubicar textos y botones encima de las imágenes */
+#grilla article {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hago que las imágenes ocupen todo el espacio del artículo sin deformarse */
+#grilla img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Posiciono los h2 sobre las imágenes */
+#grilla h2 {
+    position: absolute;
+}
+
+/* Personalizo el artículo 3 que tiene un diseño distinto con botón */
+#grilla article:nth-of-type(3) h2 {
+    bottom: 4.5em;
+    left: 15%;
+    width: 70%;
+    padding: 1em 1em 2em 1em;
+}
+
+#grilla article:nth-of-type(3) a {
+    position: absolute;
+    bottom: 4.4em;
+    left: 25%;
+    width: 50%;
+    background-color: var(--color-primario);
+    color: var(--color-secundario);
+    text-align: center;
+    padding: 0.5em;
+    border-radius: 1em;
+}
+
+/* En mobile oculto el texto del artículo 4 para que quede solo la imagen */
+#grilla article:nth-of-type(4) h2,
+#grilla article:nth-of-type(4) p {
+    display: none;
+}
+
+/* En mobile oculto el artículo 6 y lo muestro recién en tablet */
+#grilla article:nth-of-type(6) {
+    display: none;
+}
+
+/* SECCION DE ARTICULOS */
+
+#articulos {
+    padding: 1em;
+    margin-top: 4em;
+}
+
+#articulos h1 {
+    margin-bottom: 1em;
+}
+
+/* Estilo las tarjetas de artículos como bloques blancos */
+#articulos h2 {
+    background: none;
+    color: var(--color-secundario);
+    text-align: left;
+    font-size: 1.8em;
+    margin-bottom: 1em;
+}
+
+/* Hago que las imágenes de las tarjetas tengan el mismo alto */
+#articulos article {
+    background-color: var(--color-secundario);
+    border-radius: 0.8em;
+    padding: 0.7em;
+    margin-bottom: 1.5em;
+    text-align: center;
+}
+
+#articulos img {
+    width: 100%;
+    height: 10em;
+    object-fit: cover;
+    display: block;
+}
+
+#articulos h3 {
+    color: var(--color-primario);
+    font-size: 1.3em;
+    margin: 1em 0 0.6em 0;
+}
+
+#articulos p {
+    color: var(--color-terciario);
+    font-size: 0.8em;
+    margin-bottom: 1.2em;
+}
+
+#articulos a {
+    display: inline-block;
+    background-color: var(--color-primario);
+    color: var(--color-secundario);
+    padding: 0.6em 1.8em;
+    border-radius: 2em;
+    font-weight: 700;
+}
+
+/* Oculto el h5 en mobile porque solo aparece sobre las imágenes en desktop */
+#articulos h4 {
+    display: none;
+}
+
+/* En mobile y tablet oculto las imágenes de los artículos 4 y 5 */
+#articulos article:nth-of-type(4) img,
+#articulos article:nth-of-type(5) img {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: var(--color-secundario);
+    padding: 2em 1em;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+
+    text-align: center;
+}
+
+footer h5 {
+    color: var(--color-primario);
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+footer nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+}
+
+footer nav a {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    width: 1.5em;
+    height: 1.5em;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer nav img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+footer nav a:nth-of-type(1) img {
+    width: 70%;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) {
+
+    /* HEADER */
+    /* Muestro el menú de navegación y oculto el ícono hamburguesa */
+    nav {
+        display: flex;
+        gap: 1em;
+    }
+
+    nav a {
+        background-color: var(--color-primario);
+        color: var(--color-secundario);
+        padding: 0.3em 1.3em;
+        border-radius: 999px;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+    }
+
+    nav a:hover {
+        background-color: var(--color-primario);
+    }
+
+    #hamburguesa {
+        display: none;
+    }
+
+    /* INICIO */
+    /* En tablet organizo el inicio con Flexbox para ubicar el título a la derecha y el formulario a la izquierda */
+    #inicio h2 {
+        margin-left: auto;
+        margin-right: 0;
+    }
+
+    /* SECCION FORMULARIO */
+    /* Transformo el formulario a una disposición horizontal */
+    form {
+        max-width: 50em;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75em;
+    }
+
+    form h2,
+    form p {
+        width: 100%;
+    }
+
+    form input,
+    form select {
+        flex: 1;
+        min-width: 10em;
+    }
+
+    form button {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    /* SECCION GRILLA */
+    /* Organizo la grilla principal en dos columnas */
+    #grilla {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 14em;
+    }
+
+    #grilla article:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #grilla article:nth-of-type(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #grilla article:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: span 2;
+    }
+
+    #grilla article:nth-of-type(4) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    /* Muestro nuevamente el contenido del artículo 4 */
+    #grilla article:nth-of-type(4) h2,
+    #grilla article:nth-of-type(4) p {
+        display: block;
+    }
+
+    /* Ajusto la ubicación de los textos sobre las imágenes */
+    #grilla h2 {
+        bottom: 2.5em;
+        right: 3%;
+        width: 45%;
+        padding: 0.3em 1em 2em 1em;
+    }
+
+
+    #grilla article:nth-of-type(4) p {
+        position: absolute;
+        bottom: 5em;
+        right: 3%;
+        width: 45%;
+        text-align: center;
+        color: var(--color-primario);
+        font-size: 0.7em;
+    }
+
+    #grilla article:nth-of-type(5) {
+        grid-column: 1;
+    }
+
+    /* Muestro el artículo 6 que estaba oculto en mobile */
+    #grilla article:nth-of-type(6) {
+        display: block;
+        grid-column: 2;
+    }
+
+    /* SECCION ARTICULOS */
+    /* Organizo la sección de artículos utilizando Grid */
+    #articulos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 0.8em;
+        row-gap: 0.8em;
+    }
+
+    /* Hago que el título ocupe todo el ancho de la grilla */
+    #articulos h2 {
+        grid-column: 1 / 3;
+    }
+
+    #articulos article {
+        margin-bottom: 0;
+    }
+
+    /* Distribuyo cada artículo según el diseño definido */
+    #articulos article:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 2 / 4;
+    }
+
+    #articulos article:nth-of-type(2) {
+        grid-column: 1;
+        grid-row: 4 / 6;
+    }
+
+    #articulos article:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 2 / 4;
+    }
+
+    #articulos article:nth-of-type(4) {
+        grid-column: 2;
+        grid-row: 4;
+    }
+
+    #articulos article:nth-of-type(5) {
+        grid-column: 2;
+        grid-row: 5;
+    }
+
+    /* FOOTER */
+    /* En tablet paso el footer a una disposición horizontal */
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 3em 5em;
+    }
+
+    footer h5 {
+        font-size: 2em;
+    }
+
+    footer nav {
+        width: auto;
+        display: flex;
+        gap: 1.5em;
+    }
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+
+    /* SECCION INICIO */
+    /* Reorganizo el inicio para que el texto quede abajo a la izquierda */
+    #inicio {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding-left: 3em;
+    }
+
+    #inicio h2 {
+        width: 50%;
+        margin: 0;
+        padding: 1em 1em 4em 1em;
+    }
+
+    #inicio p {
+        display: block;
+        width: 38%;
+        margin-top: -4em;
+        margin-left: 5%;
+        text-align: center;
+        color: var(--color-primario);
+    }
+
+    #formulario {
+        position: relative;
+        z-index: 1;
+        margin-top: -15em;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 4em;
+        background-color: transparent;
+    }
+
+    /* SECCION FORMULARIO */
+    /* Superpongo el formulario sobre la sección inicial y lo ubico a la derecha */
+    form {
+        flex-direction: column;
+        max-width: 22em;
+        margin: 0;
+    }
+
+    form h2,
+    form p {
+        width: 100%;
+    }
+
+    /* SECCION GRILLA */
+    /* Cambio la grilla principal a cuatro columnas */
+    #grilla {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: 18em 18em;
+    }
+
+    #grilla article:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #grilla article:nth-of-type(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #grilla article:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 1 / 3;
+    }
+
+    #grilla article:nth-of-type(4) {
+        grid-column: 3 / 5;
+        grid-row: 1;
+    }
+
+    #grilla article:nth-of-type(5) {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    #grilla article:nth-of-type(6) {
+        display: block;
+        grid-column: 4;
+        grid-row: 2;
+    }
+
+    /* SECCION ARTICULOS */
+    /* En desktop cambio la sección de artículos a Flexbox para centrar la segunda fila */
+    #articulos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2em;
+        justify-content: center;
+        padding-left: 5em;
+        padding-right: 5em;
+    }
+
+    /* Hago que el título ocupe toda la fila antes de los artículos */
+    #articulos h1 {
+        flex-basis: 100%;
+        margin-bottom: 2em;
+    }
+
+    /* Defino el ancho de cada tarjeta para que entren tres arriba y dos centradas abajo */
+    #articulos article {
+        flex: 0 0 calc((100% - 4em) / 3);
+        margin-bottom: 0;
+        position: relative;
+    }
+/* En desktop vuelvo a mostrar las imágenes de los artículos 4 y 5 */
+    #articulos article:nth-of-type(4) img,
+    #articulos article:nth-of-type(5) img {
+        display: block;
+    }
+
+     /* Muestro el h4 como etiqueta encima de la imagen */
+    #articulos h4 {
+        display: block;
+        position: absolute;
+        background-color: var(--color-primario);
+        right: 0;
+        top: 0.86em;
+        color: var(--color-secundario);
+        padding: 0.5em;
+        font-weight: 300;
+        font-size: 0.8em;
+    }
+
+
+}
